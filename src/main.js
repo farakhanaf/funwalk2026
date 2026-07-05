@@ -140,8 +140,10 @@ form.addEventListener("submit", function(event){
     console.log(bayar);
     console.log(catatan);
 
+    // Function untuk menambahkan data ke tabel
     peserta.push(dataPeserta);
 
+    // Tampilkan data peserta di console
     console.log(peserta);
 
     renderTable();
