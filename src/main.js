@@ -106,6 +106,7 @@ document.querySelector('#app').innerHTML = `
 // Function Submit V2
 const form = document.querySelector("#registerForm");
 
+// Function Tombol SIMPAN
 form.addEventListener("submit", function(event){
 
     event.preventDefault();
@@ -143,10 +144,10 @@ form.addEventListener("submit", function(event){
 
     console.log(peserta);
 
-  
-    peserta.push(dataPeserta);
-
     renderTable();
+
+    // Function untuk menghapus data
+    // form.reset();
 
 });
 
