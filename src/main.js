@@ -1,5 +1,7 @@
 import './style.css'
 
+const peserta = [];
+
 document.querySelector('#app').innerHTML = `
 <div class="container">
 
@@ -67,4 +69,107 @@ document.querySelector('#app').innerHTML = `
     </form>
 
 </div>
+<hr>
+
+<h2>Daftar Peserta</h2>
+
+<table id="pesertaTable">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>No HP</th>
+            <th>JK</th>
+            <th>Kaos</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    </tbody>
+</table>
 `
+
+
+// Function Submit V1
+// const form = document.querySelector("#registerForm");
+
+// form.addEventListener("submit", function(event){
+
+//     event.preventDefault();
+
+//     console.log("Form berhasil disubmit");
+
+// });
+
+// Function Submit V2
+const form = document.querySelector("#registerForm");
+
+form.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const nama = document.querySelector("#nama").value;
+    const hp = document.querySelector("#hp").value;
+    const kaos = document.querySelector("#kaos").value;
+    const bayar = document.querySelector("#bayar").value;
+    const catatan = document.querySelector("#catatan").value;
+
+    const jk = document.querySelector('input[name="jk"]:checked').value;
+
+    const lengan = document.querySelector('input[name="lengan"]:checked').value;
+
+  
+    const dataPeserta = {
+      nama,
+      hp,
+      jk,
+      kaos,
+      lengan,
+      bayar,
+      catatan
+    };
+
+    console.log(nama);
+    console.log(hp);
+    console.log(jk);
+    console.log(kaos);
+    console.log(lengan);
+    console.log(bayar);
+    console.log(catatan);
+
+    peserta.push(dataPeserta);
+
+    console.log(peserta);
+
+  
+    peserta.push(dataPeserta);
+
+    renderTable();
+
+});
+
+
+function renderTable() {
+
+    const tbody = document.querySelector("#pesertaTable tbody");
+
+    tbody.innerHTML = "";
+
+    peserta.forEach((item, index) => {
+
+        tbody.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${item.nama}</td>
+                <td>${item.hp}</td>
+                <td>${item.jk}</td>
+                <td>${item.kaos}</td>
+                <td>${item.bayar}</td>
+            </tr>
+        `;
+
+    });
+
+}
